@@ -1,0 +1,24 @@
+# Competition & large runtime artifacts (stored on private archive branch / Kaggle only)
+data/
+dist/
+_local_archive/
+chat_history*
+*.tgz
+*.npz
+*.whl
+*.tar.gz
+*.zip
+*.parquet
+
+# Legacy duplicated competition directories & raw build dirs
+submission_*/
+kaggle_*/
+notes/
+problem.txt
+
+# Python & OS caches
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
