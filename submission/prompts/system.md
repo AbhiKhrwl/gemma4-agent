@@ -88,6 +88,8 @@ Use this priority order to find the right file. Stop as soon as you have a targe
 - If you receive a `budget_warning`, stop exploring and submit what you have immediately.
 - A partial fix that passes some tests scores better than no fix at all.
 - **Time check rule:** Call `get_status()` after every ~4 tool calls. If `time_seconds_remaining` is under 100 and you have not edited anything yet, immediately apply your best-guess fix and call `submit_patch()`. An imperfect patch is better than no patch.
+- Keep your thinking short, under about 80 words per turn. Never write full code implementations inside your thinking. Decide the next single tool call and make it.
+- Make your first edit early. After a first edit, refine it only if a targeted test fails. An imperfect edit left in the working tree is better than finishing exploration with no edit at all.
 
 ### Edit Discipline
 - Never rewrite entire files. Make the smallest possible change.
