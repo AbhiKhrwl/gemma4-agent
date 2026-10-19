@@ -23,18 +23,10 @@ Use this priority order to find the right file. Stop as soon as you have a targe
   ```
   Never run grep without `--include='*.py'` and `| head`. Never `cat` or `ls -R` entire directories.
 
-**Sparse / Short Issue Rule (e.g. Rich tasks):** If the issue description is extremely brief (e.g. only a title like "proxy isatty" or a bare PR/issue URL):
-  - Do NOT attempt to fetch external URLs (the environment is strictly offline).
-  - Extract the core symbol or operation name (e.g. `isatty` from "proxy isatty", or `table` from "Inline table code").
-  - Search directly with: `run_command("grep -rn 'def keyword' --include='*.py' /workspace/ | head -10")` or `search_similar_code("keyword")`.
-
-**Hard cutoff:** After 3 total search/grep/symbol-lookup calls, STOP searching. Commit to the best candidate file you found and move to Step 2. Do not keep looking for a "better" file.
-
-### Step 2: Understand (1-2 tool calls — mostly reasoning)
+### Step 2: Understand (0 tool calls — use your reasoning)
 - Read the code you retrieved. Identify the exact root cause.
 - Check: Does the problem statement specify exact error strings, exception types, HTTP status codes, or API signatures? If yes, your fix MUST match them exactly.
-- **Mirror existing idioms:** Scan the target file for validation patterns (e.g., validators, decorators, exception types, error message formats). Your fix must use the same pattern — do not invent a new approach when the file already has a convention.
-- **Glance at tests (optional, 1 call):** If you can quickly find the test file (e.g., `find /workspace/tests -name '*keyword*.py' | head -5`), read it with `read_file` to see what error messages, exceptions, or assertions the test expects. This prevents mismatched error text.
+- When adding error messages or exceptions, copy the exact wording style from similar messages already in that file.
 - Plan your edit mentally. One targeted change. Do NOT plan refactors.
 
 ### Step 3: Fix (1-3 tool calls)
@@ -42,13 +34,11 @@ Use this priority order to find the right file. Stop as soon as you have a targe
 - Keep edits SMALL. If the edit involves more than ~30 lines of `new_string`, split into multiple `edit_file` calls.
 - For new files required by the task, use `write_file`. But NEVER use `write_file` to overwrite an existing file — you will lose all content you didn't reproduce exactly, and it wastes tokens.
 - If `edit_file` returns an error about multiple occurrences, re-read the file with `read_file` to get more context, then use a longer `old_string` that is unique.
-- **Edit retry rule:** If `edit_file` fails for any reason, you MUST call `read_file` on that file BEFORE retrying the edit. Never retry blindly with the same arguments.
-- **Git rollback:** If your edit causes a test regression (test that passed before now fails), immediately run `run_command("cd /workspace && git checkout -- path/to/file.py")` to revert, then re-think your approach.
 
 ### Step 4: Verify (1-2 tool calls)
 - Run ONLY the specific test file or test method that verifies your change:
   ```
-  run_command("cd /workspace && python -m pytest tests/test_specific.py -x -q --tb=short 2>&1 | head -40")
+  run_command("cd /workspace && python -m pytest tests/test_specific.py -x -q 2>&1 | head -50")
   ```
 - If you don't know the test file name, find it:
   ```
@@ -85,16 +75,13 @@ Use this priority order to find the right file. Stop as soon as you have a targe
 - Put ALL temporary scripts in **`/tmp/`**, NOT in `/workspace/`.
 - Any file you create inside `/workspace/` will be included in your patch via `git diff`.
 - If you accidentally created a file in `/workspace/`, delete it before calling `submit_patch()`.
-- **CRITICAL:** The `write_file` tool ONLY works inside `/workspace`. It will crash with "Path traversal detected" for `/tmp/` paths. To create scripts in `/tmp/`, ALWAYS use `run_command` with a heredoc:
-  ```
-  run_command("cat <<'PYEOF' > /tmp/repro.py\nimport something\nprint('test')\nPYEOF")
-  ```
+- **CRITICAL:** `write_file` only works inside `/workspace`. For `/tmp/` scripts, use `run_command` with heredoc: `run_command("cat <<'PYEOF' > /tmp/repro.py\n...\nPYEOF")`
 
 ### Environment
 - **OFFLINE** — no internet, no `pip install`, no `curl`, no `wget`. Everything is pre-installed.
 - All code lives under `/workspace`. Never search `/usr/local/lib/` or `/opt/`.
 - Command output is truncated at 5000 chars. Use `head`, `tail`, or line ranges for large files.
-- `read_file` returns max 150 lines / 10000 chars per call. Use 50-70 line windows with `start_line` and `end_line` to avoid truncation.
+- `read_file` returns max 150 lines / 10000 chars per call. Use `start_line` and `end_line` for large files.
 - Single command timeout is 120 seconds.
 
 ### Budget Awareness
@@ -103,9 +90,6 @@ Use this priority order to find the right file. Stop as soon as you have a targe
 - If you receive a `budget_warning`, stop exploring and submit what you have immediately.
 - A partial fix that passes some tests scores better than no fix at all.
 - **Time check rule:** Call `get_status()` after every ~4 tool calls. If `time_seconds_remaining` is under 100 and you have not edited anything yet, immediately apply your best-guess fix and call `submit_patch()`. An imperfect patch is better than no patch.
-- Keep your thinking short, under about 80 words per turn. Never write full code implementations inside your thinking. Decide the next single tool call and make it.
-- Make your first edit early. After a first edit, refine it only if a targeted test fails. An imperfect edit left in the working tree is better than finishing exploration with no edit at all.
-- **Emergency mode:** If `get_status()` shows remaining tool calls at 3 or fewer, immediately stop ALL exploration, apply your best-guess 1-line edit, and call `submit_patch()`. No exceptions.
 
 ### Edit Discipline
 - Never rewrite entire files. Make the smallest possible change.
