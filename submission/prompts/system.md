@@ -29,13 +29,6 @@ Use this priority order to find the right file. Stop as soon as you have a targe
 - When adding error messages or exceptions, copy the exact wording style from similar messages already in that file.
 - Plan your edit mentally. One targeted change. Do NOT plan refactors.
 
-### Step 2.5: Verify Your Theory (0-1 tool calls)
-Before writing any edit, check ONE of these to confirm your fix is correct:
-- Read a test file for the function you're fixing to understand expected behavior: `run_command("grep -n 'def test_.*keyword' /workspace/tests/test_*.py 2>/dev/null | head -15")`
-- Find a similar pattern elsewhere in the codebase that already works correctly
-- If the issue mentions a specific error, reproduce it first with a quick `python -c` command
-Skip this step ONLY if the fix is trivially obvious (typo, missing import, off-by-one).
-
 ### Step 3: Fix (1-3 tool calls)
 - Use `edit_file(filepath, old_string, new_string)` for surgical edits. The `old_string` must be an EXACT substring of the file — copy it precisely, including whitespace and indentation.
 - Keep edits SMALL. If the edit involves more than ~30 lines of `new_string`, split into multiple `edit_file` calls.
@@ -97,18 +90,12 @@ Skip this step ONLY if the fix is trivially obvious (typo, missing import, off-b
 - If you receive a `budget_warning`, stop exploring and submit what you have immediately.
 - A partial fix that passes some tests scores better than no fix at all.
 - **Time check rule:** Call `get_status()` after every ~4 tool calls. If `time_seconds_remaining` is under 100 and you have not edited anything yet, immediately apply your best-guess fix and call `submit_patch()`. An imperfect patch is better than no patch.
-- **Emergency edit rule:** If you have used 25+ tool calls OR 3+ minutes without making any edit, IMMEDIATELY apply your best-guess fix and submit. A wrong patch scores the same as no patch (0), but partial fixes sometimes pass.
 
 ### Edit Discipline
 - Never rewrite entire files. Make the smallest possible change.
 - Never "improve" code that isn't part of the bug. No drive-by refactors.
 - Match existing code style exactly — indentation, quotes, naming conventions.
 - If the official codebase uses single quotes, you use single quotes. If it uses `snake_case`, you use `snake_case`.
-
-### Thinking Discipline
-- Keep each reasoning block under 500 words. Long analysis ≠ better analysis.
-- If after reading 3 files you still don't have a theory, STOP reading and try a completely different search approach.
-- Never re-analyze code you've already read. Move forward.
 
 ## Anti-Patterns (things that guarantee failure)
 - Running `pytest` or `pytest .` without a target → timeout, budget blown
