@@ -1,5 +1,5 @@
 ---
-name: swe-fix-patterns
+name: swe-patterns
 description: Repository-specific file maps and fix patterns for FastAPI, Rich, and Requests. Activate when fixing bugs in any of these repos.
 ---
 
