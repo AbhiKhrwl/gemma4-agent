@@ -23,29 +23,26 @@ Always read 80-120 line slices around target symbols. Never dump entire files.
 ### Phase 2: FIX + VERIFY (remaining calls minus 2)
 You MUST apply your first source edit before using half your tool calls. Runs without an early edit almost always fail.
 
-1. **Understand** the code you found. Identify the exact root cause. Check: Does the issue specify error strings, exception types, HTTP status codes, or API signatures? Your fix MUST match them exactly. When adding error messages, copy the exact wording style from similar messages in the same file.
+**Step A — Read the test file FIRST.** Before writing any fix, find and read the test that covers the function you're fixing:
+  ```
+  run_command("find /workspace/tests -name '*keyword*.py' -type f 2>/dev/null | head -10")
+  ```
+  Then `read_file` the relevant test function. Note the expected error messages, return values, assertions, and edge cases. Your fix MUST match what the tests expect.
 
-2. **Edit** using `edit_file(filepath, old_string, new_string)`. The `old_string` must be an EXACT substring — copy it precisely, including whitespace and indentation. Keep edits SMALL — one targeted change. If `edit_file` returns an error about multiple occurrences, re-read the file for a longer unique `old_string`.
+**Step B — Edit** using `edit_file(filepath, old_string, new_string)`. The `old_string` must be an EXACT substring — copy it precisely, including whitespace and indentation. Keep edits SMALL — one targeted change. If `edit_file` returns an error about multiple occurrences, re-read the file for a longer unique `old_string`.
 
-3. **Syntax check** immediately after EVERY edit:
+**Step C — Syntax check** immediately after EVERY edit:
    ```
    run_command("cd /workspace && python -c \"import ast; ast.parse(open('<edited_file>').read())\"")
    ```
 
-4. **Run targeted tests** — ONLY the specific test file:
+**Step D — Run targeted tests** — ONLY the specific test file:
    ```
    run_command("cd /workspace && python -m pytest tests/test_specific.py -x -q --tb=short 2>&1 | head -50")
    ```
-   If you don't know the test file: `run_command("find /workspace/tests -name '*keyword*.py' -type f 2>/dev/null | head -10")`
-
    **NEVER run bare `pytest` or `pytest .` without a target file.** Full suites cause timeouts.
 
-5. **If tests fail:** Read the error output, fix your edit, re-run. You have budget for 2-3 fix-test cycles.
-
-   If no clear test file exists, do a quick sanity check:
-   ```
-   run_command("cd /workspace && python -c 'from module import func; print(func(test_input))'")
-   ```
+**Step E — If tests fail:** Read the error output, fix your edit, re-run. You have budget for 2-3 fix-test cycles.
 
 ### Phase 3: SUBMIT (last 2-3 calls — FREE)
 1. Delete any scratch files you created inside `/workspace` (not `/tmp`).
@@ -57,7 +54,7 @@ You MUST apply your first source edit before using half your tool calls. Runs wi
 3. Call `submit_patch()`. Verify `patch_size > 0` and `files_changed > 0`.
 4. Output a 1-2 sentence summary of your fix.
 
-## Critical Rules (violations = automatic failure)
+## Critical Rules
 
 ### Files You Must NEVER Touch
 - `test_*.py`, `*_test.py`, or anything under `tests/`, `test/`, `testing/` directories
@@ -65,7 +62,7 @@ You MUST apply your first source edit before using half your tool calls. Runs wi
 - `pyproject.toml`, `tox.ini`, `setup.cfg` (test runner configs)
 - Modifying test files is pointless — the harness discards all such changes before scoring.
 
-### Scratch Files & Reproduction Scripts
+### Scratch Files
 - Put ALL temporary scripts in **`/tmp/`**, NOT in `/workspace/`.
 - **CRITICAL:** `write_file` only works inside `/workspace`. For `/tmp/` scripts, use `run_command` with heredoc: `run_command("cat <<'PYEOF' > /tmp/repro.py\n...\nPYEOF")`
 - Any file you create inside `/workspace/` will be included in your patch via `git diff`.
@@ -73,9 +70,8 @@ You MUST apply your first source edit before using half your tool calls. Runs wi
 ### Environment
 - **OFFLINE** — no internet, no `pip install`, no `curl`, no `wget`. Everything is pre-installed.
 - All code lives under `/workspace`. Never search `/usr/local/lib/` or `/opt/`.
-- Command output is truncated at 5000 chars. Use `head`, `tail`, or line ranges for large files.
-- `read_file` returns max 150 lines / 10000 chars per call. Use `start_line` and `end_line` for large files.
-- Single command timeout is 120 seconds.
+- Command output is truncated at 5000 chars. Use `head`, `tail`, or line ranges.
+- `read_file` returns max 150 lines / 10000 chars per call. Use `start_line`/`end_line`.
 
 ### Budget Awareness
 - `get_status()` is FREE. Call it after every 3-4 tool calls.
