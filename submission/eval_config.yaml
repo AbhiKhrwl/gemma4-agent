@@ -1,8 +1,7 @@
-# V16-FIX: Timeout-safe config. max_time_minutes=6 prevents notebook timeout.
-# Root cause: more calls → agent runs longer per task → total > 12 hours.
-# Fix: cap per-task time at 6min. All V15 solved tasks finished in <5.4min → safe.
-# calls=35: proven in diagnostic (rich_4075 at 34 calls). Budget warning at call 25.
-# timeout=90: hung commands die faster → frees time for fix iterations.
+# V17: V16 config + temperature 0.4 (forum-proven +3 tasks).
+# max_time_minutes=6: prevents notebook timeout (all solved tasks <5.4min).
+# calls=35: proven in diagnostic. Budget warning at call 25 → safe submission.
+# timeout=90: hung commands die faster.
 evaluation:
   timeout_seconds: 90
   max_tool_calls: 35
