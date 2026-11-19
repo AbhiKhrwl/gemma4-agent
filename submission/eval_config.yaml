@@ -1,9 +1,10 @@
-# Budget-Fit config matching proven 0.24 baseline.
-# 60 tasks × 8 min = 480 min = 8 hrs (safely under 12-hr competition limit).
-# 35 tool calls: locate(~6) + fix+verify(~25) + submit(free) = balanced budget.
-# timeout_seconds 120: keeps per-command timeout tight to avoid notebook-level timeout.
+# V16-FIX: Timeout-safe config. max_time_minutes=6 prevents notebook timeout.
+# Root cause: more calls → agent runs longer per task → total > 12 hours.
+# Fix: cap per-task time at 6min. All V15 solved tasks finished in <5.4min → safe.
+# calls=35: proven in diagnostic (rich_4075 at 34 calls). Budget warning at call 25.
+# timeout=90: hung commands die faster → frees time for fix iterations.
 evaluation:
-  timeout_seconds: 120
+  timeout_seconds: 90
   max_tool_calls: 35
-  max_time_minutes: 8
+  max_time_minutes: 6
   max_turns: 80

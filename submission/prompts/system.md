@@ -76,7 +76,7 @@ You MUST apply your first source edit before using half your tool calls. Runs wi
 - All code lives under `/workspace`. Never search `/usr/local/lib/` or `/opt/`.
 - Command output is truncated at 5000 chars. Use `head`, `tail`, or line ranges for large files.
 - `read_file` returns max 150 lines / 10000 chars per call. Use `start_line` and `end_line` for large files.
-- Single command timeout is 120 seconds.
+- Single command timeout is 90 seconds.
 
 ### Budget Awareness
 - `get_status()` is FREE. Call it after every 3-4 tool calls.
