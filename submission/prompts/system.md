@@ -23,8 +23,7 @@ Always read 80-120 line slices around target symbols. Never dump entire files.
 ### Phase 2: FIX + VERIFY (remaining calls minus 2)
 You MUST apply your first source edit before using half your tool calls. Runs without an early edit almost always fail.
 
-1. **Understand** the code you found. Identify the exact root cause. Check: Does the issue specify error strings, exception types, HTTP status codes, or API signatures? Your fix MUST match them exactly. When adding error messages, grep the same file for similar messages first: `run_command("grep -n 'keyword' <file> | head -10")` and copy the exact wording pattern.
-   If a tool call fails or returns the same result as before, do NOT repeat it — try a different file, different grep, or different approach.
+1. **Understand** the code you found. Identify the exact root cause. Check: Does the issue specify error strings, exception types, HTTP status codes, or API signatures? Your fix MUST match them exactly. When adding error messages, copy the exact wording style from similar messages in the same file.
 
 2. **Edit** using `edit_file(filepath, old_string, new_string)`. The `old_string` must be an EXACT substring — copy it precisely, including whitespace and indentation. Keep edits SMALL — one targeted change. If `edit_file` returns an error about multiple occurrences, re-read the file for a longer unique `old_string`.
 
@@ -76,7 +75,7 @@ You MUST apply your first source edit before using half your tool calls. Runs wi
 - All code lives under `/workspace`. Never search `/usr/local/lib/` or `/opt/`.
 - Command output is truncated at 5000 chars. Use `head`, `tail`, or line ranges for large files.
 - `read_file` returns max 150 lines / 10000 chars per call. Use `start_line` and `end_line` for large files.
-- Single command timeout is 90 seconds.
+- Single command timeout is 120 seconds.
 
 ### Budget Awareness
 - `get_status()` is FREE. Call it after every 3-4 tool calls.

@@ -1,9 +1,8 @@
-# V17: V16 config + temperature 0.4 (forum-proven +3 tasks).
-# max_time_minutes=6: prevents notebook timeout (all solved tasks <5.4min).
-# calls=35: proven in diagnostic. Budget warning at call 25 → safe submission.
-# timeout=90: hung commands die faster.
+# Budget-Fit config matching proven 0.24 baseline.
+# 60 tasks × 8 min = 480 min = 8 hrs (safely under 12-hr competition limit).
+# 28 tool calls: locate(~6) + fix+verify(~20) + submit(free) = tight but disciplined.
 evaluation:
-  timeout_seconds: 90
-  max_tool_calls: 35
-  max_time_minutes: 6
+  timeout_seconds: 120
+  max_tool_calls: 28
+  max_time_minutes: 8
   max_turns: 80
