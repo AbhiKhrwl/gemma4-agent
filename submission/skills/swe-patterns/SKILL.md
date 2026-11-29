@@ -28,8 +28,7 @@ description: Repository-specific file maps and fix patterns for FastAPI, Rich, a
 **FastAPI fix guidelines:**
 - Most fixes are 1-10 lines in a single file. Don't over-fix.
 - Error messages must match existing wording style exactly — grep for similar messages in the same file.
-- FastAPI uses full terms: "Query parameter" (never "Query param"), "Path parameter", "Header parameter". Always `grep -n` the file for the exact phrasing before writing any error string.
-- When fixing `analyze_param`, check the if/elif chain order — parameter type detection is position-sensitive. Read the FULL chain before inserting a condition — position matters more than logic.
+- When fixing `analyze_param`, check the if/elif chain order — parameter type detection is position-sensitive.
 - For dependency injection bugs, trace from `get_dependant()` → `analyze_param()` → `request_params_to_args()`.
 
 ## Rich — Key Files & Functions
@@ -43,7 +42,6 @@ description: Repository-specific file maps and fix patterns for FastAPI, Rich, a
 **Rich fix guidelines:**
 - Cell width bugs: check boundary conditions in loops, off-by-one in slice indices.
 - Console bugs: check `end` parameter handling in `print()` and `_render_buffer()`.
-- Regex fixes: add new alternatives with `|` — never modify existing capture groups or character classes.
 - Never modify Rich's `__init__.py` or style system unless the issue explicitly requires it.
 
 ## Requests — Key Files & Functions
@@ -55,9 +53,8 @@ description: Repository-specific file maps and fix patterns for FastAPI, Rich, a
 **Requests fix guidelines:**
 - `_encode_files()` uses `isinstance()` checks for file-like detection. Use `callable(getattr(obj, 'read', None))` pattern, not `hasattr()`.
 - Fixes are typically 1-5 lines. Single file. Don't touch multiple locations for one bug.
-- Fix ONLY the single function named in the traceback/issue. Never propagate fixes to callers or wrappers.
 
 ## Universal Rules
 - Read the test file for the function you're fixing BEFORE editing — match expected behavior exactly.
-- If the fix needs an error message, copy the EXACT wording pattern from nearby code in the same file. Run `grep -n 'keyword' <file> | head -10` to find exact strings.
-- One location, one fix. If you're changing 2+ locations, you're almost certainly wrong.
+- If the fix needs an error message, copy the EXACT wording pattern from nearby code in the same file.
+- One location, one fix. If you're changing 3+ locations, you're probably wrong.
