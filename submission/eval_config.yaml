@@ -1,8 +1,6 @@
-# Budget-Fit config matching proven 0.24 baseline.
-# 60 tasks × 8 min = 480 min = 8 hrs (safely under 12-hr competition limit).
-# 28 tool calls: locate(~6) + fix+verify(~20) + submit(free) = tight but disciplined.
+# V21: V13 sweet-spot + removed dummy LoRA overhead + 30 calls (compensated by removing get_status polling & LoRA slowdown).
 evaluation:
   timeout_seconds: 120
-  max_tool_calls: 28
+  max_tool_calls: 30
   max_time_minutes: 8
   max_turns: 80
