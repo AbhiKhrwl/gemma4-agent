@@ -1,0 +1,1164 @@
+[
+  {
+    "instance_id": "teacher_dsm1_fastapi_14297",
+    "repo": "fastapi/fastapi",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 18,
+    "trace_path": "traces/trace_teacher_dsm1_fastapi_14297.json"
+  },
+  {
+    "instance_id": "teacher_dsm1_fastapi_14301",
+    "repo": "fastapi/fastapi",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_dsm1_fastapi_14301.json"
+  },
+  {
+    "instance_id": "teacher_dsm2_fastapi_14301",
+    "repo": "fastapi/fastapi",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 16,
+    "trace_path": "traces/trace_teacher_dsm2_fastapi_14301.json"
+  },
+  {
+    "instance_id": "teacher_dsm1_fastapi_14463",
+    "repo": "fastapi/fastapi",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_dsm1_fastapi_14463.json"
+  },
+  {
+    "instance_id": "teacher_dsm2_fastapi_14463",
+    "repo": "fastapi/fastapi",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_dsm2_fastapi_14463.json"
+  },
+  {
+    "instance_id": "teacher_dsm1_fastapi_14492",
+    "repo": "fastapi/fastapi",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_dsm1_fastapi_14492.json"
+  },
+  {
+    "instance_id": "teacher_dsm2_fastapi_14492",
+    "repo": "fastapi/fastapi",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_dsm2_fastapi_14492.json"
+  },
+  {
+    "instance_id": "teacher_dsm1_fastapi_14786",
+    "repo": "fastapi/fastapi",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 6,
+    "trace_path": "traces/trace_teacher_dsm1_fastapi_14786.json"
+  },
+  {
+    "instance_id": "teacher_dsm2_fastapi_14786",
+    "repo": "fastapi/fastapi",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 6,
+    "trace_path": "traces/trace_teacher_dsm2_fastapi_14786.json"
+  },
+  {
+    "instance_id": "teacher_dsm1_fastapi_14791",
+    "repo": "fastapi/fastapi",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 9,
+    "trace_path": "traces/trace_teacher_dsm1_fastapi_14791.json"
+  },
+  {
+    "instance_id": "teacher_dsm2_fastapi_14791",
+    "repo": "fastapi/fastapi",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_dsm2_fastapi_14791.json"
+  },
+  {
+    "instance_id": "teacher_dsm1_fastapi_14794",
+    "repo": "fastapi/fastapi",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 12,
+    "trace_path": "traces/trace_teacher_dsm1_fastapi_14794.json"
+  },
+  {
+    "instance_id": "teacher_dsm2_fastapi_14794",
+    "repo": "fastapi/fastapi",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_dsm2_fastapi_14794.json"
+  },
+  {
+    "instance_id": "teacher_dsm1_rich_2725",
+    "repo": "Textualize/rich",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 15,
+    "trace_path": "traces/trace_teacher_dsm1_rich_2725.json"
+  },
+  {
+    "instance_id": "teacher_dsm2_rich_2725",
+    "repo": "Textualize/rich",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 12,
+    "trace_path": "traces/trace_teacher_dsm2_rich_2725.json"
+  },
+  {
+    "instance_id": "teacher_dsm1_rich_3006",
+    "repo": "Textualize/rich",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 22,
+    "trace_path": "traces/trace_teacher_dsm1_rich_3006.json"
+  },
+  {
+    "instance_id": "teacher_dsm1_rich_3454",
+    "repo": "Textualize/rich",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 7,
+    "trace_path": "traces/trace_teacher_dsm1_rich_3454.json"
+  },
+  {
+    "instance_id": "teacher_dsm2_rich_3454",
+    "repo": "Textualize/rich",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 7,
+    "trace_path": "traces/trace_teacher_dsm2_rich_3454.json"
+  },
+  {
+    "instance_id": "teacher_dsm1_rich_3518",
+    "repo": "Textualize/rich",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 8,
+    "trace_path": "traces/trace_teacher_dsm1_rich_3518.json"
+  },
+  {
+    "instance_id": "teacher_dsm2_rich_3518",
+    "repo": "Textualize/rich",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 10,
+    "trace_path": "traces/trace_teacher_dsm2_rich_3518.json"
+  },
+  {
+    "instance_id": "teacher_dsm1_rich_3882",
+    "repo": "Textualize/rich",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 9,
+    "trace_path": "traces/trace_teacher_dsm1_rich_3882.json"
+  },
+  {
+    "instance_id": "teacher_dsm2_rich_3882",
+    "repo": "Textualize/rich",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 10,
+    "trace_path": "traces/trace_teacher_dsm2_rich_3882.json"
+  },
+  {
+    "instance_id": "teacher_dsm1_rich_3905",
+    "repo": "Textualize/rich",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 9,
+    "trace_path": "traces/trace_teacher_dsm1_rich_3905.json"
+  },
+  {
+    "instance_id": "teacher_dsm2_rich_3905",
+    "repo": "Textualize/rich",
+    "source": "deepseek_flash_max_native",
+    "tool_calls": 9,
+    "trace_path": "traces/trace_teacher_dsm2_rich_3905.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_adamchainz__flake8-comprehensions-179",
+    "repo": "adamchainz/flake8-comprehensions",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 10,
+    "trace_path": "traces/trace_teacher_dsv41_adamchainz__flake8-comprehensions-179.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_adamchainz__flake8-comprehensions-195",
+    "repo": "adamchainz/flake8-comprehensions",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 9,
+    "trace_path": "traces/trace_teacher_dsv41_adamchainz__flake8-comprehensions-195.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_adamchainz__flake8-comprehensions-197",
+    "repo": "adamchainz/flake8-comprehensions",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 16,
+    "trace_path": "traces/trace_teacher_dsv41_adamchainz__flake8-comprehensions-197.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_adamchainz__flake8-comprehensions-200",
+    "repo": "adamchainz/flake8-comprehensions",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 10,
+    "trace_path": "traces/trace_teacher_dsv41_adamchainz__flake8-comprehensions-200.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_alteryx__woodwork-1015",
+    "repo": "alteryx/woodwork",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 9,
+    "trace_path": "traces/trace_teacher_dsv41_alteryx__woodwork-1015.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_aws-cloudformation__cfn-lint-2967",
+    "repo": "aws-cloudformation/cfn-lint",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 16,
+    "trace_path": "traces/trace_teacher_dsv41_aws-cloudformation__cfn-lint-2967.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_aws-cloudformation__cfn-lint-3017",
+    "repo": "aws-cloudformation/cfn-lint",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 20,
+    "trace_path": "traces/trace_teacher_dsv41_aws-cloudformation__cfn-lint-3017.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_aws-cloudformation__cfn-lint-3377",
+    "repo": "aws-cloudformation/cfn-lint",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 16,
+    "trace_path": "traces/trace_teacher_dsv41_aws-cloudformation__cfn-lint-3377.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_conan-io__conan-18429",
+    "repo": "conan-io/conan",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 22,
+    "trace_path": "traces/trace_teacher_dsv41_conan-io__conan-18429.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_dbt-labs__dbt-snowflake-65",
+    "repo": "dbt-labs/dbt-snowflake",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_dsv41_dbt-labs__dbt-snowflake-65.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_enthought__traits-927",
+    "repo": "enthought/traits",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_dsv41_enthought__traits-927.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_getmoto__moto-6807",
+    "repo": "getmoto/moto",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 21,
+    "trace_path": "traces/trace_teacher_dsv41_getmoto__moto-6807.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_googleapis__python-bigquery-1937",
+    "repo": "googleapis/python-bigquery",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_dsv41_googleapis__python-bigquery-1937.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_ipython__traitlets-517",
+    "repo": "ipython/traitlets",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 10,
+    "trace_path": "traces/trace_teacher_dsv41_ipython__traitlets-517.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_ipython__traitlets-724",
+    "repo": "ipython/traitlets",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 9,
+    "trace_path": "traces/trace_teacher_dsv41_ipython__traitlets-724.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_kayak__pypika-183",
+    "repo": "kayak/pypika",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 18,
+    "trace_path": "traces/trace_teacher_dsv41_kayak__pypika-183.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_kayak__pypika-267",
+    "repo": "kayak/pypika",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_dsv41_kayak__pypika-267.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_kayak__pypika-64",
+    "repo": "kayak/pypika",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 8,
+    "trace_path": "traces/trace_teacher_dsv41_kayak__pypika-64.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_keon__algorithms-432",
+    "repo": "keon/algorithms",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 8,
+    "trace_path": "traces/trace_teacher_dsv41_keon__algorithms-432.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_keras-team__keras-19387",
+    "repo": "keras-team/keras",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 10,
+    "trace_path": "traces/trace_teacher_dsv41_keras-team__keras-19387.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_keras-team__keras-20122",
+    "repo": "keras-team/keras",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 10,
+    "trace_path": "traces/trace_teacher_dsv41_keras-team__keras-20122.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_materials-consortia__optimade-python-tools-582",
+    "repo": "materials-consortia/optimade-python-tools",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 18,
+    "trace_path": "traces/trace_teacher_dsv41_materials-consortia__optimade-python-tools-582.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_maxcountryman__flask-login-746",
+    "repo": "maxcountryman/flask-login",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_dsv41_maxcountryman__flask-login-746.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_meltano__sdk-1283",
+    "repo": "meltano/sdk",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 17,
+    "trace_path": "traces/trace_teacher_dsv41_meltano__sdk-1283.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_onnx__sklearn-onnx-1163",
+    "repo": "onnx/sklearn-onnx",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_dsv41_onnx__sklearn-onnx-1163.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pallets__jinja-1613",
+    "repo": "pallets/jinja",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_dsv41_pallets__jinja-1613.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pallets__jinja-1762",
+    "repo": "pallets/jinja",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_dsv41_pallets__jinja-1762.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pallets__jinja-1984",
+    "repo": "pallets/jinja",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 9,
+    "trace_path": "traces/trace_teacher_dsv41_pallets__jinja-1984.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pallets__jinja-2022",
+    "repo": "pallets/jinja",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_dsv41_pallets__jinja-2022.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pallets__werkzeug-2133",
+    "repo": "pallets/werkzeug",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_dsv41_pallets__werkzeug-2133.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pallets__werkzeug-2161",
+    "repo": "pallets/werkzeug",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_dsv41_pallets__werkzeug-2161.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pallets__werkzeug-2194",
+    "repo": "pallets/werkzeug",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 9,
+    "trace_path": "traces/trace_teacher_dsv41_pallets__werkzeug-2194.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pandas-dev__pandas-61451",
+    "repo": "pandas-dev/pandas",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 18,
+    "trace_path": "traces/trace_teacher_dsv41_pandas-dev__pandas-61451.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pmeal__openpnm-378",
+    "repo": "pmeal/openpnm",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 16,
+    "trace_path": "traces/trace_teacher_dsv41_pmeal__openpnm-378.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pycqa__bandit-765",
+    "repo": "pycqa/bandit",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 15,
+    "trace_path": "traces/trace_teacher_dsv41_pycqa__bandit-765.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pyomo__pyomo-2633",
+    "repo": "pyomo/pyomo",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 18,
+    "trace_path": "traces/trace_teacher_dsv41_pyomo__pyomo-2633.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pyomo__pyomo-2848",
+    "repo": "pyomo/pyomo",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 6,
+    "trace_path": "traces/trace_teacher_dsv41_pyomo__pyomo-2848.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pyomo__pyomo-2849",
+    "repo": "pyomo/pyomo",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_dsv41_pyomo__pyomo-2849.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pyomo__pyomo-2863",
+    "repo": "pyomo/pyomo",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 16,
+    "trace_path": "traces/trace_teacher_dsv41_pyomo__pyomo-2863.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_pypa__build-274",
+    "repo": "pypa/build",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 8,
+    "trace_path": "traces/trace_teacher_dsv41_pypa__build-274.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_python-attrs__attrs-556",
+    "repo": "python-attrs/attrs",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 16,
+    "trace_path": "traces/trace_teacher_dsv41_python-attrs__attrs-556.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_python-babel__babel-1042",
+    "repo": "python-babel/babel",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 8,
+    "trace_path": "traces/trace_teacher_dsv41_python-babel__babel-1042.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_python-babel__babel-1141",
+    "repo": "python-babel/babel",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_dsv41_python-babel__babel-1141.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_qiskit__qiskit-terra-5818",
+    "repo": "qiskit/qiskit-terra",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 16,
+    "trace_path": "traces/trace_teacher_dsv41_qiskit__qiskit-terra-5818.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_qiskit__qiskit-terra-5833",
+    "repo": "qiskit/qiskit-terra",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 15,
+    "trace_path": "traces/trace_teacher_dsv41_qiskit__qiskit-terra-5833.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_qiskit__qiskit-terra-8288",
+    "repo": "qiskit/qiskit-terra",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_dsv41_qiskit__qiskit-terra-8288.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_scrapy__scrapy-1767",
+    "repo": "scrapy/scrapy",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 12,
+    "trace_path": "traces/trace_teacher_dsv41_scrapy__scrapy-1767.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_scrapy__scrapy-6469",
+    "repo": "scrapy/scrapy",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_dsv41_scrapy__scrapy-6469.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_scrapy__scrapy-6606",
+    "repo": "scrapy/scrapy",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_dsv41_scrapy__scrapy-6606.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_sdispater__pendulum-99",
+    "repo": "sdispater/pendulum",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 19,
+    "trace_path": "traces/trace_teacher_dsv41_sdispater__pendulum-99.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_sdispater__tomlkit-82",
+    "repo": "sdispater/tomlkit",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_dsv41_sdispater__tomlkit-82.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_toblerity__shapely-851",
+    "repo": "toblerity/shapely",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 10,
+    "trace_path": "traces/trace_teacher_dsv41_toblerity__shapely-851.json"
+  },
+  {
+    "instance_id": "teacher_dsv41_tomwhite__cubed-289",
+    "repo": "tomwhite/cubed",
+    "source": "deepseek_v41_flash",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_dsv41_tomwhite__cubed-289.json"
+  },
+  {
+    "instance_id": "teacher_glm51_aio-libs__aiohttp-8101",
+    "repo": "aio-libs/aiohttp",
+    "source": "glm_51",
+    "tool_calls": 18,
+    "trace_path": "traces/trace_teacher_glm51_aio-libs__aiohttp-8101.json"
+  },
+  {
+    "instance_id": "teacher_glm51_aio-libs__aiohttp-6495",
+    "repo": "aio-libs/aiohttp",
+    "source": "glm_51",
+    "tool_calls": 19,
+    "trace_path": "traces/trace_teacher_glm51_aio-libs__aiohttp-6495.json"
+  },
+  {
+    "instance_id": "teacher_glm51_agronholm__anyio-935",
+    "repo": "agronholm/anyio",
+    "source": "glm_51",
+    "tool_calls": 15,
+    "trace_path": "traces/trace_teacher_glm51_agronholm__anyio-935.json"
+  },
+  {
+    "instance_id": "teacher_glm51_aio-libs__aiohttp-8337",
+    "repo": "aio-libs/aiohttp",
+    "source": "glm_51",
+    "tool_calls": 24,
+    "trace_path": "traces/trace_teacher_glm51_aio-libs__aiohttp-8337.json"
+  },
+  {
+    "instance_id": "teacher_glm51_amaranth-lang__amaranth-1376",
+    "repo": "amaranth-lang/amaranth",
+    "source": "glm_51",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_glm51_amaranth-lang__amaranth-1376.json"
+  },
+  {
+    "instance_id": "teacher_glm51_alteryx__woodwork-692",
+    "repo": "alteryx/woodwork",
+    "source": "glm_51",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_glm51_alteryx__woodwork-692.json"
+  },
+  {
+    "instance_id": "teacher_glm51_amaranth-lang__amaranth-1570",
+    "repo": "amaranth-lang/amaranth",
+    "source": "glm_51",
+    "tool_calls": 22,
+    "trace_path": "traces/trace_teacher_glm51_amaranth-lang__amaranth-1570.json"
+  },
+  {
+    "instance_id": "teacher_glm51_amaranth-lang__amaranth-847",
+    "repo": "amaranth-lang/amaranth",
+    "source": "glm_51",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_glm51_amaranth-lang__amaranth-847.json"
+  },
+  {
+    "instance_id": "teacher_glm51_amaranth-lang__amaranth-841",
+    "repo": "amaranth-lang/amaranth",
+    "source": "glm_51",
+    "tool_calls": 21,
+    "trace_path": "traces/trace_teacher_glm51_amaranth-lang__amaranth-841.json"
+  },
+  {
+    "instance_id": "teacher_glm51_apiflask__apiflask-382",
+    "repo": "apiflask/apiflask",
+    "source": "glm_51",
+    "tool_calls": 16,
+    "trace_path": "traces/trace_teacher_glm51_apiflask__apiflask-382.json"
+  },
+  {
+    "instance_id": "teacher_glm51_axelrod-python__axelrod-671",
+    "repo": "axelrod-python/axelrod",
+    "source": "glm_51",
+    "tool_calls": 8,
+    "trace_path": "traces/trace_teacher_glm51_axelrod-python__axelrod-671.json"
+  },
+  {
+    "instance_id": "teacher_glm51_cloudtools__troposphere-2225",
+    "repo": "cloudtools/troposphere",
+    "source": "glm_51",
+    "tool_calls": 17,
+    "trace_path": "traces/trace_teacher_glm51_cloudtools__troposphere-2225.json"
+  },
+  {
+    "instance_id": "teacher_glm51_cloudtools__troposphere-2191",
+    "repo": "cloudtools/troposphere",
+    "source": "glm_51",
+    "tool_calls": 17,
+    "trace_path": "traces/trace_teacher_glm51_cloudtools__troposphere-2191.json"
+  },
+  {
+    "instance_id": "teacher_glm51_cloudtools__troposphere-1968",
+    "repo": "cloudtools/troposphere",
+    "source": "glm_51",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_glm51_cloudtools__troposphere-1968.json"
+  },
+  {
+    "instance_id": "teacher_glm51_collective__icalendar-878",
+    "repo": "collective/icalendar",
+    "source": "glm_51",
+    "tool_calls": 18,
+    "trace_path": "traces/trace_teacher_glm51_collective__icalendar-878.json"
+  },
+  {
+    "instance_id": "teacher_glm51_datalad__datalad-5603",
+    "repo": "datalad/datalad",
+    "source": "glm_51",
+    "tool_calls": 16,
+    "trace_path": "traces/trace_teacher_glm51_datalad__datalad-5603.json"
+  },
+  {
+    "instance_id": "teacher_glm51_dpkp__kafka-python-2608",
+    "repo": "dpkp/kafka-python",
+    "source": "glm_51",
+    "tool_calls": 17,
+    "trace_path": "traces/trace_teacher_glm51_dpkp__kafka-python-2608.json"
+  },
+  {
+    "instance_id": "teacher_glm51_django-extensions__django-extensions-1654",
+    "repo": "django-extensions/django-extensions",
+    "source": "glm_51",
+    "tool_calls": 17,
+    "trace_path": "traces/trace_teacher_glm51_django-extensions__django-extensions-1654.json"
+  },
+  {
+    "instance_id": "teacher_glm51_delgan__loguru-1299",
+    "repo": "delgan/loguru",
+    "source": "glm_51",
+    "tool_calls": 19,
+    "trace_path": "traces/trace_teacher_glm51_delgan__loguru-1299.json"
+  },
+  {
+    "instance_id": "teacher_glm51_getmoto__moto-7821",
+    "repo": "getmoto/moto",
+    "source": "glm_51",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_glm51_getmoto__moto-7821.json"
+  },
+  {
+    "instance_id": "teacher_glm51_getmoto__moto-7148",
+    "repo": "getmoto/moto",
+    "source": "glm_51",
+    "tool_calls": 12,
+    "trace_path": "traces/trace_teacher_glm51_getmoto__moto-7148.json"
+  },
+  {
+    "instance_id": "teacher_glm51_hypothesisworks__hypothesis-2883",
+    "repo": "hypothesisworks/hypothesis",
+    "source": "glm_51",
+    "tool_calls": 20,
+    "trace_path": "traces/trace_teacher_glm51_hypothesisworks__hypothesis-2883.json"
+  },
+  {
+    "instance_id": "teacher_glm51_hikari-py__hikari-1661",
+    "repo": "hikari-py/hikari",
+    "source": "glm_51",
+    "tool_calls": 15,
+    "trace_path": "traces/trace_teacher_glm51_hikari-py__hikari-1661.json"
+  },
+  {
+    "instance_id": "teacher_glm51_hypothesisworks__hypothesis-2965",
+    "repo": "hypothesisworks/hypothesis",
+    "source": "glm_51",
+    "tool_calls": 22,
+    "trace_path": "traces/trace_teacher_glm51_hypothesisworks__hypothesis-2965.json"
+  },
+  {
+    "instance_id": "teacher_glm51_hypothesisworks__hypothesis-2697",
+    "repo": "hypothesisworks/hypothesis",
+    "source": "glm_51",
+    "tool_calls": 18,
+    "trace_path": "traces/trace_teacher_glm51_hypothesisworks__hypothesis-2697.json"
+  },
+  {
+    "instance_id": "teacher_glm51_jupyter__jupyter_client-274",
+    "repo": "jupyter/jupyter_client",
+    "source": "glm_51",
+    "tool_calls": 10,
+    "trace_path": "traces/trace_teacher_glm51_jupyter__jupyter_client-274.json"
+  },
+  {
+    "instance_id": "teacher_glm51_kayak__pypika-112",
+    "repo": "kayak/pypika",
+    "source": "glm_51",
+    "tool_calls": 17,
+    "trace_path": "traces/trace_teacher_glm51_kayak__pypika-112.json"
+  },
+  {
+    "instance_id": "teacher_glm51_more-itertools__more-itertools-892",
+    "repo": "more-itertools/more-itertools",
+    "source": "glm_51",
+    "tool_calls": 23,
+    "trace_path": "traces/trace_teacher_glm51_more-itertools__more-itertools-892.json"
+  },
+  {
+    "instance_id": "teacher_glm51_nchammas__flintrock-186",
+    "repo": "nchammas/flintrock",
+    "source": "glm_51",
+    "tool_calls": 23,
+    "trace_path": "traces/trace_teacher_glm51_nchammas__flintrock-186.json"
+  },
+  {
+    "instance_id": "teacher_glm51_neurodatawithoutborders__pynwb-2020",
+    "repo": "neurodatawithoutborders/pynwb",
+    "source": "glm_51",
+    "tool_calls": 20,
+    "trace_path": "traces/trace_teacher_glm51_neurodatawithoutborders__pynwb-2020.json"
+  },
+  {
+    "instance_id": "teacher_glm51_neogeny__tatsu-276",
+    "repo": "neogeny/tatsu",
+    "source": "glm_51",
+    "tool_calls": 17,
+    "trace_path": "traces/trace_teacher_glm51_neogeny__tatsu-276.json"
+  },
+  {
+    "instance_id": "teacher_glm51_networkx__networkx-4872",
+    "repo": "networkx/networkx",
+    "source": "glm_51",
+    "tool_calls": 15,
+    "trace_path": "traces/trace_teacher_glm51_networkx__networkx-4872.json"
+  },
+  {
+    "instance_id": "teacher_glm51_pallets__werkzeug-2843",
+    "repo": "pallets/werkzeug",
+    "source": "glm_51",
+    "tool_calls": 7,
+    "trace_path": "traces/trace_teacher_glm51_pallets__werkzeug-2843.json"
+  },
+  {
+    "instance_id": "teacher_glm51_pennylaneai__pennylane-6738",
+    "repo": "pennylaneai/pennylane",
+    "source": "glm_51",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_glm51_pennylaneai__pennylane-6738.json"
+  },
+  {
+    "instance_id": "teacher_glm51_pipxproject__pipx-448",
+    "repo": "pipxproject/pipx",
+    "source": "glm_51",
+    "tool_calls": 19,
+    "trace_path": "traces/trace_teacher_glm51_pipxproject__pipx-448.json"
+  },
+  {
+    "instance_id": "teacher_glm51_pylons__waitress-232",
+    "repo": "pylons/waitress",
+    "source": "glm_51",
+    "tool_calls": 24,
+    "trace_path": "traces/trace_teacher_glm51_pylons__waitress-232.json"
+  },
+  {
+    "instance_id": "teacher_glm51_pylons__waitress-252",
+    "repo": "pylons/waitress",
+    "source": "glm_51",
+    "tool_calls": 17,
+    "trace_path": "traces/trace_teacher_glm51_pylons__waitress-252.json"
+  },
+  {
+    "instance_id": "teacher_glm51_researchobject__ro-crate-py-155",
+    "repo": "researchobject/ro-crate-py",
+    "source": "glm_51",
+    "tool_calls": 8,
+    "trace_path": "traces/trace_teacher_glm51_researchobject__ro-crate-py-155.json"
+  },
+  {
+    "instance_id": "teacher_glm51_relekang__python-semantic-release-259",
+    "repo": "relekang/python-semantic-release",
+    "source": "glm_51",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_glm51_relekang__python-semantic-release-259.json"
+  },
+  {
+    "instance_id": "teacher_glm51_researchobject__ro-crate-py-93",
+    "repo": "researchobject/ro-crate-py",
+    "source": "glm_51",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_glm51_researchobject__ro-crate-py-93.json"
+  },
+  {
+    "instance_id": "teacher_glm51_researchobject__ro-crate-py-102",
+    "repo": "researchobject/ro-crate-py",
+    "source": "glm_51",
+    "tool_calls": 6,
+    "trace_path": "traces/trace_teacher_glm51_researchobject__ro-crate-py-102.json"
+  },
+  {
+    "instance_id": "teacher_glm51_researchobject__ro-crate-py-171",
+    "repo": "researchobject/ro-crate-py",
+    "source": "glm_51",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_glm51_researchobject__ro-crate-py-171.json"
+  },
+  {
+    "instance_id": "teacher_glm51_relekang__python-semantic-release-319",
+    "repo": "relekang/python-semantic-release",
+    "source": "glm_51",
+    "tool_calls": 10,
+    "trace_path": "traces/trace_teacher_glm51_relekang__python-semantic-release-319.json"
+  },
+  {
+    "instance_id": "teacher_glm51_sdv-dev__copulas-473",
+    "repo": "sdv-dev/copulas",
+    "source": "glm_51",
+    "tool_calls": 15,
+    "trace_path": "traces/trace_teacher_glm51_sdv-dev__copulas-473.json"
+  },
+  {
+    "instance_id": "teacher_glm51_sdv-dev__rdt-712",
+    "repo": "sdv-dev/rdt",
+    "source": "glm_51",
+    "tool_calls": 20,
+    "trace_path": "traces/trace_teacher_glm51_sdv-dev__rdt-712.json"
+  },
+  {
+    "instance_id": "teacher_glm51_scoutapp__scout_apm_python-657",
+    "repo": "scoutapp/scout_apm_python",
+    "source": "glm_51",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_glm51_scoutapp__scout_apm_python-657.json"
+  },
+  {
+    "instance_id": "teacher_glm51_scrapy__scrapy-6050",
+    "repo": "scrapy/scrapy",
+    "source": "glm_51",
+    "tool_calls": 15,
+    "trace_path": "traces/trace_teacher_glm51_scrapy__scrapy-6050.json"
+  },
+  {
+    "instance_id": "teacher_glm51_theacodes__nox-535",
+    "repo": "theacodes/nox",
+    "source": "glm_51",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_glm51_theacodes__nox-535.json"
+  },
+  {
+    "instance_id": "teacher_glm51_theupdateframework__python-tuf-2632",
+    "repo": "theupdateframework/python-tuf",
+    "source": "glm_51",
+    "tool_calls": 9,
+    "trace_path": "traces/trace_teacher_glm51_theupdateframework__python-tuf-2632.json"
+  },
+  {
+    "instance_id": "teacher_glm51_stfc__psyclone-2645",
+    "repo": "stfc/psyclone",
+    "source": "glm_51",
+    "tool_calls": 25,
+    "trace_path": "traces/trace_teacher_glm51_stfc__psyclone-2645.json"
+  },
+  {
+    "instance_id": "teacher_glm51_systemd__mkosi-2861",
+    "repo": "systemd/mkosi",
+    "source": "glm_51",
+    "tool_calls": 24,
+    "trace_path": "traces/trace_teacher_glm51_systemd__mkosi-2861.json"
+  },
+  {
+    "instance_id": "teacher_glm51_takluyver__flit-210",
+    "repo": "takluyver/flit",
+    "source": "glm_51",
+    "tool_calls": 17,
+    "trace_path": "traces/trace_teacher_glm51_takluyver__flit-210.json"
+  },
+  {
+    "instance_id": "teacher_glm51_vmware__tern-460",
+    "repo": "vmware/tern",
+    "source": "glm_51",
+    "tool_calls": 9,
+    "trace_path": "traces/trace_teacher_glm51_vmware__tern-460.json"
+  },
+  {
+    "instance_id": "teacher_glm51_warpnet__salt-lint-231",
+    "repo": "warpnet/salt-lint",
+    "source": "glm_51",
+    "tool_calls": 14,
+    "trace_path": "traces/trace_teacher_glm51_warpnet__salt-lint-231.json"
+  },
+  {
+    "instance_id": "teacher_glm51_astanin__python-tabulate-268",
+    "repo": "astanin/python-tabulate",
+    "source": "glm_51",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_glm51_astanin__python-tabulate-268.json"
+  },
+  {
+    "instance_id": "teacher_glm51_amoffat__sh-603",
+    "repo": "amoffat/sh",
+    "source": "glm_51",
+    "tool_calls": 18,
+    "trace_path": "traces/trace_teacher_glm51_amoffat__sh-603.json"
+  },
+  {
+    "instance_id": "teacher_glm51_brazilian-utils__brutils-python-54",
+    "repo": "brazilian-utils/brutils-python",
+    "source": "glm_51",
+    "tool_calls": 16,
+    "trace_path": "traces/trace_teacher_glm51_brazilian-utils__brutils-python-54.json"
+  },
+  {
+    "instance_id": "teacher_glm51_enthought__envisage-535",
+    "repo": "enthought/envisage",
+    "source": "glm_51",
+    "tool_calls": 12,
+    "trace_path": "traces/trace_teacher_glm51_enthought__envisage-535.json"
+  },
+  {
+    "instance_id": "teacher_glm51_encode__httpx-1800",
+    "repo": "encode/httpx",
+    "source": "glm_51",
+    "tool_calls": 23,
+    "trace_path": "traces/trace_teacher_glm51_encode__httpx-1800.json"
+  },
+  {
+    "instance_id": "teacher_glm51_getmoto__moto-6736",
+    "repo": "getmoto/moto",
+    "source": "glm_51",
+    "tool_calls": 22,
+    "trace_path": "traces/trace_teacher_glm51_getmoto__moto-6736.json"
+  },
+  {
+    "instance_id": "teacher_glm51_jupyter__jupyter_client-697",
+    "repo": "jupyter/jupyter_client",
+    "source": "glm_51",
+    "tool_calls": 22,
+    "trace_path": "traces/trace_teacher_glm51_jupyter__jupyter_client-697.json"
+  },
+  {
+    "instance_id": "teacher_glm51_joke2k__faker-1758",
+    "repo": "joke2k/faker",
+    "source": "glm_51",
+    "tool_calls": 19,
+    "trace_path": "traces/trace_teacher_glm51_joke2k__faker-1758.json"
+  },
+  {
+    "instance_id": "teacher_glm51_pennylaneai__pennylane-5725",
+    "repo": "pennylaneai/pennylane",
+    "source": "glm_51",
+    "tool_calls": 17,
+    "trace_path": "traces/trace_teacher_glm51_pennylaneai__pennylane-5725.json"
+  },
+  {
+    "instance_id": "teacher_glm51_python-attrs__attrs-1372",
+    "repo": "python-attrs/attrs",
+    "source": "glm_51",
+    "tool_calls": 25,
+    "trace_path": "traces/trace_teacher_glm51_python-attrs__attrs-1372.json"
+  },
+  {
+    "instance_id": "teacher_glm51_python-attrs__attrs-684",
+    "repo": "python-attrs/attrs",
+    "source": "glm_51",
+    "tool_calls": 15,
+    "trace_path": "traces/trace_teacher_glm51_python-attrs__attrs-684.json"
+  },
+  {
+    "instance_id": "teacher_glm51_python-attrs__attrs-732",
+    "repo": "python-attrs/attrs",
+    "source": "glm_51",
+    "tool_calls": 12,
+    "trace_path": "traces/trace_teacher_glm51_python-attrs__attrs-732.json"
+  },
+  {
+    "instance_id": "teacher_glm51_python-markdown__markdown-1248",
+    "repo": "python-markdown/markdown",
+    "source": "glm_51",
+    "tool_calls": 12,
+    "trace_path": "traces/trace_teacher_glm51_python-markdown__markdown-1248.json"
+  },
+  {
+    "instance_id": "teacher_glm51_python-semver__python-semver-254",
+    "repo": "python-semver/python-semver",
+    "source": "glm_51",
+    "tool_calls": 19,
+    "trace_path": "traces/trace_teacher_glm51_python-semver__python-semver-254.json"
+  },
+  {
+    "instance_id": "teacher_glm51_tefra__xsdata-499",
+    "repo": "tefra/xsdata",
+    "source": "glm_51",
+    "tool_calls": 20,
+    "trace_path": "traces/trace_teacher_glm51_tefra__xsdata-499.json"
+  },
+  {
+    "instance_id": "teacher_glm51_theacodes__nox-267",
+    "repo": "theacodes/nox",
+    "source": "glm_51",
+    "tool_calls": 18,
+    "trace_path": "traces/trace_teacher_glm51_theacodes__nox-267.json"
+  },
+  {
+    "instance_id": "teacher_glm51_stanfordnlp__dspy-8089",
+    "repo": "stanfordnlp/dspy",
+    "source": "glm_51",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_glm51_stanfordnlp__dspy-8089.json"
+  },
+  {
+    "instance_id": "teacher_glm51_aio-libs__aiohttp-7703",
+    "repo": "aio-libs/aiohttp",
+    "source": "glm_51",
+    "tool_calls": 23,
+    "trace_path": "traces/trace_teacher_glm51_aio-libs__aiohttp-7703.json"
+  },
+  {
+    "instance_id": "teacher_glm51_alteryx__woodwork-1199",
+    "repo": "alteryx/woodwork",
+    "source": "glm_51",
+    "tool_calls": 11,
+    "trace_path": "traces/trace_teacher_glm51_alteryx__woodwork-1199.json"
+  },
+  {
+    "instance_id": "teacher_glm51_brazilian-utils__brutils-python-124",
+    "repo": "brazilian-utils/brutils-python",
+    "source": "glm_51",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_glm51_brazilian-utils__brutils-python-124.json"
+  },
+  {
+    "instance_id": "teacher_glm51_brazilian-utils__brutils-python-126",
+    "repo": "brazilian-utils/brutils-python",
+    "source": "glm_51",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_glm51_brazilian-utils__brutils-python-126.json"
+  },
+  {
+    "instance_id": "teacher_glm51_brazilian-utils__brutils-python-58",
+    "repo": "brazilian-utils/brutils-python",
+    "source": "glm_51",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_glm51_brazilian-utils__brutils-python-58.json"
+  },
+  {
+    "instance_id": "teacher_glm51_boto__botocore-626",
+    "repo": "boto/botocore",
+    "source": "glm_51",
+    "tool_calls": 18,
+    "trace_path": "traces/trace_teacher_glm51_boto__botocore-626.json"
+  },
+  {
+    "instance_id": "teacher_glm51_keon__algorithms-402",
+    "repo": "keon/algorithms",
+    "source": "glm_51",
+    "tool_calls": 10,
+    "trace_path": "traces/trace_teacher_glm51_keon__algorithms-402.json"
+  },
+  {
+    "instance_id": "teacher_glm51_jelmer__dulwich-1482",
+    "repo": "jelmer/dulwich",
+    "source": "glm_51",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_glm51_jelmer__dulwich-1482.json"
+  },
+  {
+    "instance_id": "teacher_glm51_jelmer__dulwich-1073",
+    "repo": "jelmer/dulwich",
+    "source": "glm_51",
+    "tool_calls": 17,
+    "trace_path": "traces/trace_teacher_glm51_jelmer__dulwich-1073.json"
+  },
+  {
+    "instance_id": "teacher_glm51_networkx__networkx-8055",
+    "repo": "networkx/networkx",
+    "source": "glm_51",
+    "tool_calls": 22,
+    "trace_path": "traces/trace_teacher_glm51_networkx__networkx-8055.json"
+  },
+  {
+    "instance_id": "teacher_glm51_networkx__networkx-6612",
+    "repo": "networkx/networkx",
+    "source": "glm_51",
+    "tool_calls": 7,
+    "trace_path": "traces/trace_teacher_glm51_networkx__networkx-6612.json"
+  },
+  {
+    "instance_id": "teacher_glm51_openmdao__openmdao-2812",
+    "repo": "openmdao/openmdao",
+    "source": "glm_51",
+    "tool_calls": 19,
+    "trace_path": "traces/trace_teacher_glm51_openmdao__openmdao-2812.json"
+  },
+  {
+    "instance_id": "teacher_glm51_openmdao__openmdao-3516",
+    "repo": "openmdao/openmdao",
+    "source": "glm_51",
+    "tool_calls": 8,
+    "trace_path": "traces/trace_teacher_glm51_openmdao__openmdao-3516.json"
+  },
+  {
+    "instance_id": "teacher_glm51_pyfar__pyfar-123",
+    "repo": "pyfar/pyfar",
+    "source": "glm_51",
+    "tool_calls": 12,
+    "trace_path": "traces/trace_teacher_glm51_pyfar__pyfar-123.json"
+  },
+  {
+    "instance_id": "teacher_glm51_pycqa__docformatter-254",
+    "repo": "pycqa/docformatter",
+    "source": "glm_51",
+    "tool_calls": 21,
+    "trace_path": "traces/trace_teacher_glm51_pycqa__docformatter-254.json"
+  },
+  {
+    "instance_id": "teacher_glm51_pycqa__flake8-1648",
+    "repo": "pycqa/flake8",
+    "source": "glm_51",
+    "tool_calls": 13,
+    "trace_path": "traces/trace_teacher_glm51_pycqa__flake8-1648.json"
+  },
+  {
+    "instance_id": "teacher_glm51_pycqa__pyflakes-472",
+    "repo": "pycqa/pyflakes",
+    "source": "glm_51",
+    "tool_calls": 10,
+    "trace_path": "traces/trace_teacher_glm51_pycqa__pyflakes-472.json"
+  },
+  {
+    "instance_id": "teacher_glm51_sappelhoff__pyprep-92",
+    "repo": "sappelhoff/pyprep",
+    "source": "glm_51",
+    "tool_calls": 18,
+    "trace_path": "traces/trace_teacher_glm51_sappelhoff__pyprep-92.json"
+  }
+]
