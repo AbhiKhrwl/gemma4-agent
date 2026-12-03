@@ -4,7 +4,7 @@ Validate and package a declarative ADK SWE-agent directory into a Kaggle-ready s
 
 Enforces the `adk-submission` / `swegemma` submission contract before packaging:
   - Exactly one root agent config (`agent.yaml`, `agent.yml`, `root_agent.yaml`, `root_agent.yml`)
-  - No symlinks or `..` path-traversal in any `!include` reference
+  - No symlinks, path-traversal, or cyclic !include / sub-agent references
   - Strictly allowed file extensions (`.yaml`, `.yml`, `.md`, `.txt`, `.py`, `.json`, `.safetensors`)
   - Single declared base model (`gemma-4-31b-it-qat-w4a16-ct` unless `--allow-any-model`)
   - Lowercase kebab-case `SKILL.md` frontmatter `name:` matching parent skill directory
@@ -13,16 +13,21 @@ Enforces the `adk-submission` / `swegemma` submission contract before packaging:
 
 Usage:
   python3 scripts/build_submission.py --agent-dir submission --out-zip dist/submission.zip
+  python3 scripts/build_submission.py --git-ref v0.13.0 --out-zip dist/submission_v13.zip
   python3 scripts/build_submission.py --agent-dir submission --dataset-dir dist/kaggle_dataset --kaggle-user <USER>
 """
 
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import re
 import shutil
+import subprocess
+import tarfile
+import tempfile
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -41,6 +46,31 @@ class SubmissionValidationError(ValueError):
     """Raised when an agent submission violates structural or competition constraints."""
 
 
+def _safe_resolve_under_root(
+    root_dir: Path,
+    base_dir: Path,
+    rel_path: str,
+    *,
+    expect_dir: bool = False,
+    label: str = 'path',
+) -> Path:
+    """Resolve a relative path safely inside `root_dir`, rejecting traversal and missing targets."""
+    if not isinstance(rel_path, str) or not rel_path.strip() or '\x00' in rel_path:
+        raise SubmissionValidationError(f'Invalid {label}: {rel_path!r}')
+    req = Path(rel_path)
+    if req.is_absolute() or '..' in req.parts:
+        raise SubmissionValidationError(f'Path traversal blocked in {label}: {rel_path!r}')
+    target = (base_dir / req).resolve()
+    try:
+        target.relative_to(root_dir.resolve())
+    except ValueError as exc:
+        raise SubmissionValidationError(f'{label} escapes agent root: {rel_path!r}') from exc
+    ok = target.is_dir() if expect_dir else target.is_file()
+    if not ok:
+        raise SubmissionValidationError(f'Missing {label} target: {rel_path}')
+    return target
+
+
 def _make_loader(root_dir: Path, base_file: Path, depth: int = 0) -> type[yaml.SafeLoader]:
     if depth > 10:
         raise SubmissionValidationError(f'!include depth exceeded limit (10) at {base_file}')
@@ -50,18 +80,12 @@ def _make_loader(root_dir: Path, base_file: Path, depth: int = 0) -> type[yaml.S
 
     def _include_constructor(loader: yaml.SafeLoader, node: yaml.Node) -> Any:
         rel_path = loader.construct_scalar(node)
-        if not isinstance(rel_path, str) or not rel_path.strip() or '\x00' in rel_path:
-            raise SubmissionValidationError(f'Invalid !include path in {base_file}: {rel_path!r}')
-        req = Path(rel_path)
-        if req.is_absolute() or '..' in req.parts:
-            raise SubmissionValidationError(f'Path traversal blocked in !include: {rel_path!r}')
-        target = (base_file.parent / req).resolve()
-        try:
-            target.relative_to(root_dir.resolve())
-        except ValueError as exc:
-            raise SubmissionValidationError(f'!include escapes agent root: {rel_path!r}') from exc
-        if not target.is_file():
-            raise SubmissionValidationError(f'Missing !include target referenced by {base_file.name}: {rel_path}')
+        target = _safe_resolve_under_root(
+            root_dir,
+            base_file.parent,
+            rel_path,
+            label=f'!include in {base_file.name}',
+        )
         if target.suffix.lower() in ('.md', '.txt'):
             return target.read_text(encoding='utf-8')
         if target.suffix.lower() in ('.yaml', '.yml'):
@@ -88,44 +112,55 @@ def _normalize_model(model_name: str) -> str:
     return model_name
 
 
-def _resolve_subconfig(root_dir: Path, rel_path: str) -> Path:
-    req = Path(rel_path)
-    if req.is_absolute() or '..' in req.parts or '\x00' in rel_path:
-        raise SubmissionValidationError(f'Path traversal blocked in sub-config: {rel_path!r}')
-    target = (root_dir / req).resolve()
-    try:
-        target.relative_to(root_dir.resolve())
-    except ValueError as exc:
-        raise SubmissionValidationError(f'Sub-config escapes root: {rel_path!r}') from exc
-    if not target.is_file():
-        raise SubmissionValidationError(f'Missing referenced sub-config: {rel_path}')
-    return target
+def _collect_agent_configs(
+    root_dir: Path,
+    cfg_path: Path,
+    cfg: dict[str, Any],
+    models: set[str],
+    adapters: set[str],
+    visited: set[Path],
+) -> None:
+    resolved_cfg = cfg_path.resolve()
+    if resolved_cfg in visited:
+        raise SubmissionValidationError(f'Cyclic sub-agent reference detected at {resolved_cfg.name}')
+    visited.add(resolved_cfg)
 
-
-def _collect_agent_configs(root_dir: Path, cfg: dict[str, Any], models: set[str], adapters: set[str]) -> None:
     if model := cfg.get('model'):
         models.add(_normalize_model(str(model)))
     if adapter := cfg.get('adapter'):
         adapters.add(str(adapter))
+
+    sub_paths: list[str] = []
     for sub in cfg.get('sub_agents') or []:
         if isinstance(sub, dict) and sub.get('config_path'):
-            sub_path = _resolve_subconfig(root_dir, str(sub['config_path']))
-            _collect_agent_configs(root_dir, _load_yaml_with_includes(root_dir, sub_path), models, adapters)
+            sub_paths.append(str(sub['config_path']))
     for tool in cfg.get('tools') or []:
         if isinstance(tool, dict):
             atool = tool.get('agent_tool')
             if isinstance(atool, dict) and atool.get('config_path'):
-                sub_path = _resolve_subconfig(root_dir, str(atool['config_path']))
-                _collect_agent_configs(root_dir, _load_yaml_with_includes(root_dir, sub_path), models, adapters)
+                sub_paths.append(str(atool['config_path']))
+
+    for rel_sub in sub_paths:
+        sub_path = _safe_resolve_under_root(root_dir, root_dir, rel_sub, label='sub-config')
+        _collect_agent_configs(
+            root_dir,
+            sub_path,
+            _load_yaml_with_includes(root_dir, sub_path),
+            models,
+            adapters,
+            visited,
+        )
 
 
 def _validate_skills(root_dir: Path, skills: list[str]) -> None:
     for skill_rel in skills:
-        skill_dir = (root_dir / skill_rel).resolve()
-        try:
-            skill_dir.relative_to(root_dir.resolve())
-        except ValueError as exc:
-            raise SubmissionValidationError(f'Skill path escapes root: {skill_rel}') from exc
+        skill_dir = _safe_resolve_under_root(
+            root_dir,
+            root_dir,
+            str(skill_rel),
+            expect_dir=True,
+            label='skill directory',
+        )
         skill_md = skill_dir / 'SKILL.md'
         if not skill_md.is_file():
             raise SubmissionValidationError(f'Missing SKILL.md inside {skill_rel}')
@@ -184,10 +219,10 @@ def validate_submission_dir(agent_dir: Path, allow_any_model: bool = False) -> d
     file_count = 0
     for dirpath, dirnames, filenames in os.walk(agent_dir, followlinks=False):
         parent = Path(dirpath)
-        dirnames[:] = [d for d in dirnames if not d.startswith('.')]
         for d in dirnames:
             if (parent / d).is_symlink():
                 raise SubmissionValidationError(f'Symlink directory not permitted: {parent / d}')
+        dirnames[:] = [d for d in dirnames if not d.startswith('.')]
         for f in filenames:
             if f == '.DS_Store':
                 continue
@@ -205,10 +240,11 @@ def validate_submission_dir(agent_dir: Path, allow_any_model: bool = False) -> d
     if total_bytes > MAX_SUBMISSION_BYTES:
         raise SubmissionValidationError(f'Submission size {total_bytes} exceeds 3 GiB limit')
 
-    root_cfg = _load_yaml_with_includes(agent_dir, agent_dir / roots[0])
+    root_path = agent_dir / roots[0]
+    root_cfg = _load_yaml_with_includes(agent_dir, root_path)
     models: set[str] = set()
     adapters: set[str] = set()
-    _collect_agent_configs(agent_dir, root_cfg, models, adapters)
+    _collect_agent_configs(agent_dir, root_path, root_cfg, models, adapters, visited=set())
 
     if len(models) != 1:
         raise SubmissionValidationError(f'Submission must declare exactly 1 unique model; got {sorted(models)}')
@@ -259,8 +295,7 @@ def package_submission(
                 if fname in ('.DS_Store', 'dataset-metadata.json'):
                     continue
                 src = Path(dirpath) / fname
-                rel = src.relative_to(agent_dir.resolve()).as_posix()
-                zf.write(src, arcname=rel)
+                zf.write(src, arcname=src.relative_to(agent_dir).as_posix())
 
     with zipfile.ZipFile(out_zip, 'r') as zf:
         bad = zf.testzip()
@@ -291,10 +326,27 @@ def package_submission(
     return summary
 
 
+def export_git_ref_submission(repo_root: Path, git_ref: str, dest_dir: Path) -> Path:
+    """Extract `submission/` from any git tag/commit safely into `dest_dir`."""
+    proc = subprocess.run(
+        ['git', 'archive', '--format=tar', git_ref, 'submission'],
+        cwd=repo_root,
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        err = proc.stderr.decode('utf-8', errors='replace').strip()
+        raise SubmissionValidationError(f'Failed to extract git ref {git_ref!r}: {err}')
+    with tarfile.open(fileobj=io.BytesIO(proc.stdout), mode='r:') as tf:
+        tf.extractall(dest_dir, filter='data')
+    return dest_dir / 'submission'
+
+
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser(description='Validate and build a Gemma 4 SWE Agent competition submission.zip.')
     ap.add_argument('--agent-dir', type=Path, default=root / 'submission')
+    ap.add_argument('--git-ref', type=str, default=None, help='Optional git tag/commit (e.g. v0.13.0) to build from')
     ap.add_argument('--out-zip', type=Path, default=root / 'dist' / 'submission.zip')
     ap.add_argument('--dataset-dir', type=Path, default=None, help='Optional output folder with dataset-metadata.json')
     ap.add_argument('--kaggle-user', type=str, default=os.environ.get('KAGGLE_USERNAME', 'your-kaggle-username'))
@@ -303,23 +355,33 @@ def main() -> None:
     ap.add_argument('--validate-only', action='store_true', help='Validate agent directory without writing ZIP')
     args = ap.parse_args()
 
-    if args.validate_only:
-        summary = validate_submission_dir(args.agent_dir, allow_any_model=args.allow_any_model)
-        print(f'VALID submission ({summary["file_count"]} files, {summary["total_bytes"]} bytes): model={summary["model"]}, adapters={summary["adapters"]}')
-        return
+    def _run_on_dir(agent_dir: Path) -> None:
+        if args.validate_only:
+            summary = validate_submission_dir(agent_dir, allow_any_model=args.allow_any_model)
+            print(
+                f'VALID submission ({summary["file_count"]} files, {summary["total_bytes"]} bytes): '
+                f'model={summary["model"]}, adapters={summary["adapters"]}'
+            )
+            return
+        summary = package_submission(
+            agent_dir,
+            args.out_zip,
+            allow_any_model=args.allow_any_model,
+            dataset_dir=args.dataset_dir,
+            kaggle_user=args.kaggle_user,
+            dataset_slug=args.dataset_slug,
+        )
+        print(
+            f'Packaged {summary["out_zip"]} ({summary["zip_bytes"]} bytes, '
+            f'{summary["file_count"]} files, model={summary["model"]}, adapters={summary["adapters"]})'
+        )
 
-    summary = package_submission(
-        args.agent_dir,
-        args.out_zip,
-        allow_any_model=args.allow_any_model,
-        dataset_dir=args.dataset_dir,
-        kaggle_user=args.kaggle_user,
-        dataset_slug=args.dataset_slug,
-    )
-    print(
-        f'Packaged {summary["out_zip"]} ({summary["zip_bytes"]} bytes, '
-        f'{summary["file_count"]} files, model={summary["model"]}, adapters={summary["adapters"]})'
-    )
+    if args.git_ref:
+        with tempfile.TemporaryDirectory() as tmp:
+            extracted = export_git_ref_submission(root, args.git_ref, Path(tmp))
+            _run_on_dir(extracted)
+    else:
+        _run_on_dir(args.agent_dir)
 
 
 if __name__ == '__main__':

@@ -52,6 +52,29 @@ class TestSubmissionContract(unittest.TestCase):
             self.assertTrue(out_zip.is_file())
             self.assertGreater(res['zip_bytes'], 0)
 
+    def test_rejects_cyclic_subagent_config(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'sub.yaml').write_text(
+                'name: child\nmodel: gemma-4-31b-it-qat-w4a16-ct\nsub_agents:\n  - config_path: sub.yaml\n',
+                encoding='utf-8',
+            )
+            (root / 'agent.yaml').write_text(
+                'name: test_agent\nmodel: gemma-4-31b-it-qat-w4a16-ct\nsub_agents:\n  - config_path: sub.yaml\n',
+                encoding='utf-8',
+            )
+            with self.assertRaises(SubmissionValidationError):
+                validate_submission_dir(root)
+
+    def test_build_from_git_ref_v13(self) -> None:
+        from build_submission import export_git_ref_submission
+
+        with tempfile.TemporaryDirectory() as tmp:
+            extracted = export_git_ref_submission(ROOT, 'v0.13.0', Path(tmp))
+            summary = validate_submission_dir(extracted)
+            self.assertEqual(summary['adapters'], ['main_lora'])
+            self.assertEqual(summary['model'], 'gemma-4-31b-it-qat-w4a16-ct')
+
     def test_rejects_underscore_skill_name(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
