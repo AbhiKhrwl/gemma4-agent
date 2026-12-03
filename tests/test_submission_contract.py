@@ -45,6 +45,13 @@ class TestSubmissionContract(unittest.TestCase):
                 self.assertNotIn('dataset-metadata.json', names)
             self.assertGreater(res['zip_bytes'], 0)
 
+    def test_relative_agent_dir_packaging(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_zip = Path(tmp) / 'rel_submission.zip'
+            res = package_submission(Path('submission'), out_zip)
+            self.assertTrue(out_zip.is_file())
+            self.assertGreater(res['zip_bytes'], 0)
+
     def test_rejects_underscore_skill_name(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

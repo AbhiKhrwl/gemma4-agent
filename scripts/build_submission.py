@@ -247,6 +247,7 @@ def package_submission(
     dataset_slug: str = 'gemma4-agent-custom',
 ) -> dict[str, Any]:
     """Validate `agent_dir` and write a root-level competition ZIP archive (plus optional Kaggle dataset)."""
+    agent_dir = agent_dir.resolve()
     summary = validate_submission_dir(agent_dir, allow_any_model=allow_any_model)
     out_zip = out_zip.resolve()
     out_zip.parent.mkdir(parents=True, exist_ok=True)
