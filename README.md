@@ -29,12 +29,15 @@ python3 scripts/build_submission.py \
   --kaggle-user "$KAGGLE_USERNAME"
 ```
 
-### 3. Check Out Any Historical Version (`v0.0.0` → `v0.21.0`)
+### 3. Build Any Historical Version (`v0.0.0-baseline` → `v0.21.0`) in One Command
 Every version tested during the competition is a clean sequential commit & tag updating [`submission/`](submission/):
 ```bash
 git tag -l
 git show v0.13.0:submission/prompts/system.md   # Inspect V13 (0.18 Private / 0.17 Public)
 git diff v0.13.0 v0.21.0 -- submission/         # Exact diff between V13 and V21
+
+# Package V13 (best cross-split generalist) or V8 directly from Git tag
+python3 scripts/build_submission.py --git-ref v0.13.0 --out-zip dist/submission_v13.zip
 ```
 
 ---

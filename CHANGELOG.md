@@ -2,6 +2,11 @@
 
 All notable agent config iterations, QLoRA pipeline milestones, and release tags for `gemma4-agent`.
 
+## `[v2.1.0]` — 2026-12-03 — CI Automation, Cycle Guard & `--git-ref` Builder
+- Refactored `scripts/build_submission.py` to deduplicate path traversal checks, enforce sub-agent cycle detection, check symlinks before directory pruning, and add `--git-ref <tag>` archive extraction (`build V13 / V8 / V21` directly from Git tags).
+- Added `.github/workflows/ci.yml` verifying unit tests + submission packaging on Python `3.11` and `3.12`.
+- Added cycle-detection & `--git-ref v0.13.0` tests and clarified historical banners on early V2 notes.
+
 ## `[v2.0.0]` — 2026-12-03 — Plug-and-Play Open-Source Release
 - Reorganized repository into one canonical `submission/` package, portable CLI `scripts/`, 3 Kaggle `notebooks/`, `tests/`, `docs/`, and ADRs (`ADR-001`–`ADR-004`).
 - Added `scripts/build_submission.py` enforcing the competition YAML/include/kebab-case/`<3 GiB` contract.

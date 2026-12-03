@@ -1,5 +1,8 @@
 # Kaggle Action Plan — V2
 
+> [!NOTE]
+> **Historical V2 Working Note (Oct 14, 2026):** Preserved for experiment lineage. For current plug-and-play packaging and benchmarking, follow the top-level [`README.md`](../../README.md) and `scripts/build_submission.py`.
+
 ## PART A: Submit V2 for Scoring (5 min)
 
 > This gives you the official public leaderboard score.

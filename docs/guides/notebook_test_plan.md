@@ -1,5 +1,8 @@
 # V2 Kaggle Notebook Test Plan
 
+> [!NOTE]
+> **Historical V2 Working Note (Oct 14, 2026):** Early V2 diagnostic guide kept for historical context. Current benchmark workflow uses `notebooks/3_kaggle_benchmark_v22.ipynb` and `scripts/build_submission.py`.
+
 ## 1. Upload V2 as a Private Kaggle Dataset
 
 Copy the **contents** of `submission_v2/` (not the zip) into a folder for upload:
