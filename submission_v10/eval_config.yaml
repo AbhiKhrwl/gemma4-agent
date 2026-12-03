@@ -1,0 +1,9 @@
+# Per-task execution budgets — V10: aligned with top-scoring configs.
+# 120 tasks × 4 min = 8 hrs (fits inside 12-hr competition window).
+# 28 tool calls forces decisive behavior; budget_warning at call 18 triggers early submission.
+# 240s command timeout gives pytest enough time to complete.
+evaluation:
+  timeout_seconds: 240
+  max_tool_calls: 28
+  max_time_minutes: 4
+  max_turns: 80
